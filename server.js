@@ -33,17 +33,16 @@ let db = readData();
 
 // --- Routes ---
 
+// ========== EDITABLE PRICES & SERVICES ==========
+const SERVICES = [
+  { id: 1, name: 'Plain Nails', price: 30, description: 'Simple polish application, clean and classic', duration: '45 min' },
+  { id: 2, name: 'Nails with Design', price: 40, description: 'Custom nail art and designs', duration: '60 min' },
+];
+// =================================================
+
 // Get all services
 app.get('/api/services', (req, res) => {
-  const services = [
-    { id: 1, name: 'Classic Manicure', price: 35, description: 'Nail shaping, cuticle care, and polish application', duration: '45 min' },
-    { id: 2, name: 'Gel Manicure', price: 45, description: 'Long-lasting gel polish with UV cure', duration: '60 min' },
-    { id: 3, name: 'Acrylic Full Set', price: 65, description: 'Full acrylic nail extensions with shaping', duration: '90 min' },
-    { id: 4, name: 'Acrylic Fill', price: 40, description: 'Fill-in for existing acrylic nails', duration: '45 min' },
-    { id: 5, name: 'Nail Art Design', price: 25, description: 'Custom nail art per nail (add-on)', duration: '30 min' },
-    { id: 6, name: 'Spa Pedicure', price: 55, description: 'Relaxing foot soak, exfoliation, and polish', duration: '60 min' },
-  ];
-  res.json(services);
+  res.json(SERVICES);
 });
 
 // Get all appointments

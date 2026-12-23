@@ -33,6 +33,30 @@ async function populateServiceSelect() {
   }
 }
 
+// --- Load Portfolio ---
+const PORTFOLIO_ITEMS = [
+  { title: 'Floral Gel Design', image: 'https://images.unsplash.com/photo-1606971509272-2772be91a77a?w=400&h=400&fit=crop', description: 'Delicate hand-painted flowers on gel base' },
+  { title: 'Classic French', image: 'https://images.unsplash.com/photo-1544504551-e8e3bd99487c?w=400&h=400&fit=crop', description: 'Timeless French tip manicure' },
+  { title: 'Acrylic Extensions', image: 'https://images.unsplash.com/photo-1623954186100-0c007ba5e465?w=400&h=400&fit=crop', description: 'Long acrylic nails with nude finish' },
+  { title: 'Glitter Ombre', image: 'https://images.unsplash.com/photo-1595883941742-e3c899764c1e?w=400&h=400&fit=crop', description: 'Sparkling gradient nail art' },
+  { title: 'Marble Effect', image: 'https://images.unsplash.com/photo-1588676759353-1c85409648ad?w=400&h=400&fit=crop', description: 'Elegant white marble nail design' },
+  { title: 'Bold Red', image: 'https://images.unsplash.com/photo-1621006124870-127891ca2929?w=400&h=400&fit=crop', description: 'Vibrant red classic polish' },
+];
+
+function loadPortfolio() {
+  const grid = document.getElementById('portfolio-grid');
+  if (!grid) return;
+  grid.innerHTML = PORTFOLIO_ITEMS.map(item => `
+    <div class="portfolio-item">
+      <img src="${item.image}" alt="${item.title}" loading="lazy" />
+      <div class="portfolio-overlay">
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
 // --- Set min date to today ---
 document.addEventListener('DOMContentLoaded', () => {
   const today = new Date().toISOString().split('T')[0];
@@ -175,6 +199,7 @@ document.getElementById('admin-refresh').addEventListener('click', loadAppointme
 // --- Init ---
 loadServices();
 populateServiceSelect();
+loadPortfolio();
 
 // Load admin only if on admin section (simple check)
 if (document.getElementById('appointments-table')) {
