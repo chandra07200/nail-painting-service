@@ -1,5 +1,5 @@
 // ========== ADMIN LOGIN SETTINGS ==========
-const ADMIN_PASSWORD = 'glow2026'; // Change this to your own password
+const ADMIN_PASSWORD = 'glow2026@#'; // Change this to your own password
 // ==========================================
 
 // API base URL (same origin)
