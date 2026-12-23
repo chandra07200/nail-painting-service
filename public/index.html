@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Glow Nails | In-Person Nail Painting Service</title>
+  <title>Glow Nails | Professional In-Person Nail Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -46,15 +49,19 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
-      <h1>Beautiful Nails, <br/>In Person</h1>
-      <p>Professional nail painting services at your location. Book your appointment today.</p>
-      <a href="#booking" class="btn btn-primary">Book Now</a>
+      <span class="hero-badge">Professional Nail Care</span>
+      <h1>Beautiful Nails,<br/>Delivered In Person</h1>
+      <p>Expert nail painting services at your location. Elegant designs, premium quality, and personalized care.</p>
+      <a href="#booking" class="btn btn-primary">Book Your Appointment</a>
     </div>
   </section>
 
   <!-- Services Section -->
   <section id="services" class="services">
-    <h2 class="section-title">Our Services</h2>
+    <div class="section-header">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">Choose from our curated nail treatments</p>
+    </div>
     <div class="services-grid" id="services-grid">
       <!-- Services loaded by JS -->
     </div>
@@ -64,41 +71,48 @@
   <section id="booking" class="booking" style="display:none;">
     <div class="booking-form-container">
       <button id="close-booking" class="close-booking">✕</button>
-      <h2 class="section-title">Book Your Appointment</h2>
+      <div class="section-header">
+        <h2 class="section-title">Book Appointment</h2>
+        <p class="section-subtitle">Schedule your in-person nail service</p>
+      </div>
       <form id="booking-form">
-        <div class="form-group">
-          <label for="customer-name">Full Name</label>
-          <input type="text" id="customer-name" name="customer_name" required />
-        </div>
-        <div class="form-group">
-          <label for="customer-email">Email Address</label>
-          <input type="email" id="customer-email" name="customer_email" required />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customer-name">Full Name</label>
+            <input type="text" id="customer-name" name="customer_name" required />
+          </div>
+          <div class="form-group">
+            <label for="customer-email">Email Address</label>
+            <input type="email" id="customer-email" name="customer_email" required />
+          </div>
         </div>
         <div class="form-group">
           <label for="customer-phone">Phone Number</label>
           <input type="tel" id="customer-phone" name="customer_phone" required />
         </div>
-        <div class="form-group">
-          <label for="service-select">Select Service</label>
-          <select id="service-select" name="service" required>
-            <option value="">-- Choose a service --</option>
-          </select>
-        </div>
         <div class="form-row">
+          <div class="form-group">
+            <label for="service-select">Select Service</label>
+            <select id="service-select" name="service" required>
+              <option value="">-- Choose a service --</option>
+            </select>
+          </div>
           <div class="form-group">
             <label for="appointment-date">Date</label>
             <input type="date" id="appointment-date" name="appointment_date" required />
           </div>
+        </div>
+        <div class="form-row">
           <div class="form-group">
-            <label for="appointment-time">Time</label>
+            <label for="appointment-time">Preferred Time</label>
             <input type="time" id="appointment-time" name="appointment_time" required />
           </div>
         </div>
         <div class="form-group">
           <label for="notes">Special Notes / Nail Art Ideas</label>
-          <textarea id="notes" name="notes" rows="3"></textarea>
+          <textarea id="notes" name="notes" rows="3" placeholder="Any specific designs or requests?"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Book Appointment</button>
+        <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
       </form>
       <div id="booking-message"></div>
     </div>
@@ -106,10 +120,10 @@
 
   <!-- Portfolio Section -->
   <section id="portfolio" class="portfolio">
-    <h2 class="section-title">My Work</h2>
-    <p class="portfolio-intro" style="text-align:center; max-width:600px; margin:0 auto 3rem; color:var(--secondary);">
-      Examples of nail designs I've created for clients. Each design is customized to your style.
-    </p>
+    <div class="section-header">
+      <h2 class="section-title">My Work</h2>
+      <p class="section-subtitle">Examples of nail designs created for clients</p>
+    </div>
     <div class="portfolio-grid" id="portfolio-grid">
       <!-- Portfolio items loaded by JS -->
     </div>
@@ -117,7 +131,10 @@
 
   <!-- Admin Dashboard -->
   <section id="admin" class="admin">
-    <h2 class="section-title">Admin Dashboard</h2>
+    <div class="admin-header">
+      <h2 class="section-title">Admin Dashboard</h2>
+      <p class="section-subtitle">Manage appointments and bookings</p>
+    </div>
     <div class="admin-toolbar">
       <input type="text" id="admin-search" placeholder="Search appointments..." />
       <select id="admin-status-filter">
@@ -153,7 +170,11 @@
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Glow Nails. In-person nail painting service.</p>
+    <div class="footer-content">
+      <div class="footer-brand">Glow<span>Nails</span></div>
+      <p>Professional in-person nail painting service.</p>
+      <p>&copy; 2026 Glow Nails. All rights reserved.</p>
+    </div>
   </footer>
 
   <script src="js/app.js"></script>
