@@ -336,6 +336,11 @@ ul {
 .admin {
   padding: 5rem 5%;
   background: var(--white);
+  display: none;
+}
+
+.admin.visible {
+  display: block;
 }
 
 .admin-toolbar {
@@ -429,6 +434,68 @@ tr:hover {
 #admin-message {
   margin-top: 1rem;
   text-align: center;
+}
+
+/* Login Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 400px;
+  animation: modalFade 0.3s ease;
+}
+
+@keyframes modalFade {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: var(--primary);
+}
+
+.close-btn {
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--secondary);
+}
+
+.close-btn:hover {
+  color: var(--dark);
+}
+
+#login-error {
+  display: none;
+  color: var(--danger);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
 }
 
 /* Footer */

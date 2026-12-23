@@ -1,5 +1,74 @@
+// ========== ADMIN LOGIN SETTINGS ==========
+const ADMIN_PASSWORD = 'glow2026'; // Change this to your own password
+// ==========================================
+
 // API base URL (same origin)
 const API = '/api';
+
+// --- Login Functions ---
+function isLoggedIn() {
+  return sessionStorage.getItem('admin_logged_in') === 'true';
+}
+
+function showLoginModal() {
+  document.getElementById('login-modal').classList.add('active');
+}
+
+function hideLoginModal() {
+  document.getElementById('login-modal').classList.remove('active');
+}
+
+function showAdmin() {
+  const admin = document.getElementById('admin');
+  const navLink = document.getElementById('admin-nav-link');
+  const logout = document.getElementById('admin-logout');
+  if (admin) admin.classList.add('visible');
+  if (navLink) navLink.style.display = 'none';
+  if (logout) logout.style.display = 'block';
+  loadAppointments();
+}
+
+function hideAdmin() {
+  const admin = document.getElementById('admin');
+  const navLink = document.getElementById('admin-nav-link');
+  const logout = document.getElementById('admin-logout');
+  if (admin) admin.classList.remove('visible');
+  if (navLink) navLink.style.display = 'block';
+  if (logout) logout.style.display = 'none';
+}
+
+// Login form handler
+document.getElementById('login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const password = document.getElementById('login-password').value;
+  const error = document.getElementById('login-error');
+
+  if (password === ADMIN_PASSWORD) {
+    sessionStorage.setItem('admin_logged_in', 'true');
+    hideLoginModal();
+    document.getElementById('login-password').value = '';
+    error.style.display = 'none';
+    showAdmin();
+  } else {
+    error.style.display = 'block';
+    error.textContent = 'Incorrect password. Try again.';
+  }
+});
+
+// Logout handler
+document.getElementById('admin-logout').addEventListener('click', (e) => {
+  e.preventDefault();
+  sessionStorage.removeItem('admin_logged_in');
+  hideAdmin();
+});
+
+// Close modal when clicking X
+document.querySelector('.close-btn').addEventListener('click', hideLoginModal);
+
+// Close modal when clicking outside
+document.getElementById('login-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'login-modal') hideLoginModal();
+});
 
 // --- Load Services ---
 async function loadServices() {
@@ -201,7 +270,19 @@ loadServices();
 populateServiceSelect();
 loadPortfolio();
 
-// Load admin only if on admin section (simple check)
-if (document.getElementById('appointments-table')) {
-  loadAppointments();
+// Admin link click - show login modal
+document.getElementById('admin-nav-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  if (isLoggedIn()) {
+    showAdmin();
+  } else {
+    showLoginModal();
+  }
+});
+
+// Check login state on page load
+if (isLoggedIn()) {
+  showAdmin();
+} else {
+  hideAdmin();
 }
