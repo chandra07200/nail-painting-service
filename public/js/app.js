@@ -130,6 +130,36 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('appointment-date').min = today;
 });
 
+// --- Booking Form Toggle ---
+const bookingSection = document.getElementById('booking');
+const closeBookingBtn = document.getElementById('close-booking');
+
+// Show booking section
+function showBooking() {
+  bookingSection.style.display = 'block';
+  bookingSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Hide booking section
+function hideBooking() {
+  bookingSection.style.display = 'none';
+}
+
+// Hero "Book Now" button click
+document.querySelector('.hero .btn-primary').addEventListener('click', (e) => {
+  e.preventDefault();
+  showBooking();
+});
+
+// Nav "Book Appointment" link click
+document.querySelector('a[href="#booking"]').addEventListener('click', (e) => {
+  e.preventDefault();
+  showBooking();
+});
+
+// Close booking button
+closeBookingBtn.addEventListener('click', hideBooking);
+
 // --- Booking Form ---
 document.getElementById('booking-form').addEventListener('submit', async (e) => {
   e.preventDefault();

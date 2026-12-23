@@ -227,6 +227,7 @@ ul {
   padding: 2.5rem;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  position: relative;
 }
 
 .form-group {
@@ -267,6 +268,23 @@ ul {
 #booking-message {
   margin-top: 1rem;
   text-align: center;
+}
+
+.close-booking {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--secondary);
+  padding: 0.5rem;
+  line-height: 1;
+}
+
+.close-booking:hover {
+  color: var(--primary);
 }
 
 /* Portfolio */
