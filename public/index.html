@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glow Nails | In-Person Nail Painting Service</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Glow<span>Nails</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#booking">Book Appointment</a></li>
+      <li><a href="#admin">Admin Dashboard</a></li>
+    </ul>
+    <div class="mobile-menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Beautiful Nails, <br/>In Person</h1>
+      <p>Professional nail painting services at your location. Book your appointment today.</p>
+      <a href="#booking" class="btn btn-primary">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid" id="services-grid">
+      <!-- Services loaded by JS -->
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking">
+    <h2 class="section-title">Book Your Appointment</h2>
+    <div class="booking-form-container">
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="customer-name">Full Name</label>
+          <input type="text" id="customer-name" name="customer_name" required />
+        </div>
+        <div class="form-group">
+          <label for="customer-email">Email Address</label>
+          <input type="email" id="customer-email" name="customer_email" required />
+        </div>
+        <div class="form-group">
+          <label for="customer-phone">Phone Number</label>
+          <input type="tel" id="customer-phone" name="customer_phone" required />
+        </div>
+        <div class="form-group">
+          <label for="service-select">Select Service</label>
+          <select id="service-select" name="service" required>
+            <option value="">-- Choose a service --</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appointment-date">Date</label>
+            <input type="date" id="appointment-date" name="appointment_date" required />
+          </div>
+          <div class="form-group">
+            <label for="appointment-time">Time</label>
+            <input type="time" id="appointment-time" name="appointment_time" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="notes">Special Notes / Nail Art Ideas</label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Book Appointment</button>
+      </form>
+      <div id="booking-message"></div>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <section id="admin" class="admin">
+    <h2 class="section-title">Admin Dashboard</h2>
+    <div class="admin-toolbar">
+      <input type="text" id="admin-search" placeholder="Search appointments..." />
+      <select id="admin-status-filter">
+        <option value="">All Statuses</option>
+        <option value="pending">Pending</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <button id="admin-refresh" class="btn btn-secondary">Refresh</button>
+    </div>
+    <div class="table-container" id="admin-table-container">
+      <table id="appointments-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="appointments-tbody">
+          <!-- Rows loaded by JS -->
+        </tbody>
+      </table>
+    </div>
+    <div id="admin-message"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Glow Nails. In-person nail painting service.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
